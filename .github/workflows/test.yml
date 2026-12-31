@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+jobs:
+  draw:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libopenblas-dev zlib1g-dev
+      - run: pip install numpy pillow
+      - run: make test
+  training:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y libopenblas-dev zlib1g-dev
+      - run: pip install numpy pillow && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python tests/test_training.py

@@ -1,0 +1,15 @@
+/sprite
+/sprite-*.png
+/sheet-*.png
+/wobble-*.gif
+/sway-*.gif
+/morph-*.gif
+/sprites/
+/docs/figures/frames/
+*.npz
+*.pt
+*.part
+/sprites.bin
+/best.bin
+__pycache__/
+.DS_Store

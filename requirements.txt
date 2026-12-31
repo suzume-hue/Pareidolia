@@ -1,0 +1,5 @@
+# Only needed for training, not for running the C program.
+numpy
+pillow
+pyarrow
+torch>=2.2

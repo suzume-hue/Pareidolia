@@ -1,0 +1,3 @@
+*.bin binary
+docs/art/data.js linguist-generated -diff
+src/colour_table.h linguist-generated

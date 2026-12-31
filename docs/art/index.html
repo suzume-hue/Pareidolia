@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pareidolia: figures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=block">
+<style>body { margin: 0; background: #f6f4ee } canvas { display: block }</style>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  const figure = new URLSearchParams(location.search).get("figure") || "hero";
+  if (/^[a-z]+$/.test(figure)) document.write(`<script src="${figure}.js"><\/script>`);
+</script>
